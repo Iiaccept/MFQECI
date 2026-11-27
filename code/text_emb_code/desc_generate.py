@@ -18,7 +18,7 @@ except Exception as e:
 
 # 定义模型（推荐使用固定版本号更稳定）
 MODEL_ID = "qwen3-max"
-# 可选：MODEL_ID = "qwen-max-2024-09-19"
+
 
 def create_user_message_rna_unified(rna_name, rna_type):
     return (
@@ -29,8 +29,8 @@ def create_user_message_rna_unified(rna_name, rna_type):
         "3) Key signaling pathways;\n"
         "4) Experimentally validated target genes, proteins, or other RNAs;\n"
         "5) Association with human diseases;\n"
-        "6) Cellular phenotypic outcomes upon perturbation;\n"
-        "7) Key structural motifs and subcellular localization;\n"
+        "6) Cellular responses to pharmacological perturbations;\n"
+        "7) Molecular interactions and regulatory mechanisms;\n"
         "8) Expression in normal vs. diseased tissues;\n"
         "9) Potential as a diagnostic, prognostic, or predictive biomarker in clinical settings;\n"
         "10) Feasibility as a therapeutic target or agent.\n"
@@ -43,51 +43,18 @@ def create_user_message_drug(drug_name):
     return (
         f"Generate a single, comprehensive paragraph for the drug '{drug_name}'. "
         "The response should include the following 10 key pieces of information:\n"
-        "1) Chemical structure class and representative scaffold;\n"
+        "1) Chemical class and representative scaffold;\n"
         "2) Primary molecular targets;\n"
-        "3) Key signaling pathways modulated by the drug;\n"
-        "4) Known mechanisms of action at the molecular level;\n"
+        "3) Drug-modulated signaling pathways;\n"
+        "4) Molecular mechanisms of action;\n"
         "5) Major therapeutic indications;\n"
-        "6) Details of its toxicity, with examples;\n"
-        "7) List of any known target proteins;\n"
-        "8) Indication of this drug, with specific examples of diseases or symptoms;\n"
-        "9) Side effects of this drug, with examples;\n"
-        "10) Clinical usage of this drug, with examples.\n"
+        "6) Molecular regulatory mechanisms and related biological processes;\n"
+        "7) Biological factors influencing therapeutic responses;\n"
+        "8) Disease and symptom associations;\n"
+        "9) Pharmacokinetic properties and biological effects;\n"
+        "10) Applications in precision medicine and personalized therapy.\n"
         "Ensure the summary is precise, evidence-based, suitable for a professional pharmacogenomics or computational biology audience, "
         "and integrates all points into a coherent narrative without listing them numerically."
-    )
-
-def create_user_message_dis_OMIM(disease_name, omim_id):
-    return (
-        f"Generate a single, cohesive, narrative paragraph for the disease '{disease_name}' associated with OMIM ID '{omim_id}'. "
-        "The response should include 10 key pieces of information as follows:\n"
-        "1) associated genes, proteins, or mutations, with at least 3 examples.\n"
-        "2) associated signal pathway, including key molecular or cellular components.\n"
-        "3) associated drugs commonly used for treatment, with at least 3 examples and their mechanisms of action.\n"
-        "4) any linked comorbidities and complications.\n"
-        "5) nature of the disease.\n"
-        "6) typical clinical symptoms and signs.\n"
-        "7) types of the disease.\n"
-        "8) inheritance patterns and any known genetic component, with examples.\n"
-        "9) diagnostic criteria and testing methods.\n"
-        "Ensure the final summary is precise, evidence-based, suitable for a professional medical audience, and condenses all the points above into a coherent narrative."
-    )
-
-
-def create_user_message_dis_MeSH(disease_name, mesh_id):
-    return (
-        f"Generate a single, cohesive, narrative paragraph for the disease '{disease_name}' in MeSH (Medical Subject Headings) vocabulary have association with MeSH ID '{mesh_id}'. "
-        "The response should include 10 key pieces of information as follows:\n"
-        "1) associated genes, proteins, or mutations, with at least 3 examples.\n"
-        "2) associated signal pathway, including key molecular or cellular components.\n"
-        "3) associated drugs commonly used for treatment, with at least 3 examples and their mechanisms of action.\n"
-        "4) any linked comorbidities and complications.\n"
-        "5) nature of the disease.\n"
-        "6) typical clinical symptoms and signs.\n"
-        "7) types of the disease.\n"
-        "8) inheritance patterns and any known genetic component, with examples.\n"
-        "9) diagnostic criteria and testing methods.\n"
-        "Ensure the final summary is precise, evidence-based, suitable for a professional medical audience, and condenses all the points above into a coherent narrative."
     )
 
 
